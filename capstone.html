@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robotic Arm for Unloading Packages | Arsh Somani</title>
-<meta name="description" content="Senior capstone: a five-axis robotic arm that empties a box of randomly placed parts onto a conveyor. Design, inverse kinematics, torque sizing, computer vision and electronics.">
+<meta name="description" content="Senior capstone. A five-axis robotic arm that empties a box of randomly placed parts onto a conveyor. Design, inverse kinematics, torque sizing, computer vision and electronics.">
 <script>
 (function(){var t;try{t=localStorage.getItem('theme');}catch(e){}
 if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
@@ -21,15 +21,15 @@ document.documentElement.setAttribute('data-theme',t);})();
   <div class="wrap narrow">
     <a class="back" href="index.html">&larr; Arsh Somani</a>
     <h1>Robotic Arm for Unloading Packages</h1>
-    <p class="role">Senior capstone, University of Alabama. Chief Engineer and Programming Lead.</p>
-    <p class="meta">Team 20 &nbsp;|&nbsp; Six members &nbsp;|&nbsp; Advisor: Dr. Mahmoodi &nbsp;|&nbsp; Aug 2026 &ndash; 2027</p>
+    <p class="role">Senior capstone at the University of Alabama. Chief Engineer and Programming Lead.</p>
+    <p class="meta">Team 20 &nbsp;|&nbsp; Six members &nbsp;|&nbsp; Advised by Dr. Mahmoodi &nbsp;|&nbsp; Aug 2026 to 2027</p>
     <div class="bar">
       <nav aria-label="Sections">
         <a href="#brief">Brief</a>
         <a href="#timeline">Progress</a>
         <a href="#vision">Vision</a>
-        <a href="#kinematics">Kinematics</a>
-        <a href="#electronics">Electronics</a>
+        <a href="#model">The arm</a>
+        <a href="#parts">Parts</a>
       </nav>
       <button id="theme" type="button">Dark</button>
     </div>
@@ -43,9 +43,9 @@ document.documentElement.setAttribute('data-theme',t);})();
   <h2>The brief</h2>
   <div class="rule"></div>
 
-  <p class="lede">On a site visit to a Mercedes-Benz production facility, our advisor found a bottleneck: operators move parts out of storage boxes and onto a conveyor by hand, in a set orientation. Doing it by hand slows the line and makes cycle times inconsistent.</p>
+  <p class="lede">On a site visit to a Mercedes-Benz production facility, our advisor found a bottleneck. Operators move parts out of storage boxes and onto a conveyor by hand, in a set orientation. Doing it by hand slows the line and makes cycle times inconsistent.</p>
 
-  <p>Our answer is a desktop system that does the same job on its own. A camera locates the parts inside the box, a 3D-printed five-axis arm picks them and sets their orientation, and a conveyor carries them to the next station. The conveyor is shared with the neighbouring team, so the two robots have to stay out of each other's way.</p>
+  <p>Our answer is a desktop system that does the same job on its own. A camera locates the parts inside the box, a 3D printed five-axis arm picks them up and sets their orientation, and a conveyor carries them to the next station. The conveyor is shared with the neighboring team, so the two robots have to stay out of each other's way.</p>
 
   <h4>What the system has to do</h4>
   <ul class="plain">
@@ -55,7 +55,7 @@ document.documentElement.setAttribute('data-theme',t);})();
     <li>Hand off cleanly to the second team's robot on a shared belt.</li>
   </ul>
 
-  <p class="note"><strong>My scope.</strong> I led the arm's design, the inverse kinematics and torque sizing, the computer vision and the control and power architecture. The gripper and the conveyor were designed by other team members, and their work is credited where it appears below.</p>
+  <p class="note"><strong>My scope.</strong> I led the arm's design, the inverse kinematics and torque sizing, the computer vision, and the control and power architecture. The gripper and the conveyor were designed by other team members, and their work is credited where it appears below.</p>
 </section>
 
 <!-- ================= TIMELINE ================= -->
@@ -66,21 +66,21 @@ document.documentElement.setAttribute('data-theme',t);})();
   <ol class="timeline">
 
     <li>
-      <span class="stage-tag">Stage 01 &middot; complete</span>
+      <span class="stage-tag">Stage 01 complete</span>
       <p class="stage-name">Concept generation</p>
       <div class="stage-body">
-        <p>We started from the motion the job actually needs. Reaching into a box, lifting clear of its rim and setting a part down at a fixed orientation takes five axes: a yaw at the base, three pitches through shoulder, elbow and wrist, and a roll at the wrist to set the part's angle. A sixth axis buys nothing here, because the gripper always approaches straight down.</p>
-        <p>Camera placement was the other open question. We weighed an overhead camera against a two-camera arrangement with a second angled view for depth, and chose the single overhead camera. Cost and maintainability carried the most weight in the selection matrix, and because the parts always rest on the box floor, depth barely varies: a separate range sensor resolves it for a fraction of the price of a second camera and none of the stereo calibration. The overhead view also gives the part's angle directly, which is what the wrist roll needs.</p>
-        <p>Gripper concepts were generated and scored by other team members, who compared parallel-jaw, angular-jaw, three-jaw and electromagnet designs against ease of coding, ease of manufacture, strength, cost and part constraints. The parallel jaw won, on constant grip location and strength.</p>
+        <p>We started from the motion the job actually needs. Reaching into a box, lifting clear of its rim and setting a part down at a fixed orientation takes five axes. There is a yaw at the base, three pitches through the shoulder, elbow and wrist, and a roll at the wrist to set the part's angle. A sixth axis would add nothing here, because the gripper always approaches straight down.</p>
+        <p>Camera placement was the other open question. We weighed an overhead camera against a two camera arrangement with a second angled view for depth, and chose the single overhead camera. Cost and maintainability carried the most weight in the selection matrix. Because the parts always rest on the box floor, depth barely varies, and a separate range sensor resolves it for a fraction of the price of a second camera and none of the stereo calibration. The overhead view also gives the part's angle directly, which is what the wrist roll needs.</p>
+        <p>Gripper concepts were generated and scored by other team members, who compared parallel jaw, angular jaw, three jaw and electromagnet designs against ease of coding, ease of manufacture, strength, cost and part constraints. The parallel jaw won on constant grip location and strength.</p>
       </div>
     </li>
 
     <li>
-      <span class="stage-tag">Stage 02 &middot; complete</span>
+      <span class="stage-tag">Stage 02 complete</span>
       <p class="stage-name">Design</p>
       <div class="stage-body">
-        <p>The arm is printed in PLA, with an I-beam section through the links to keep bending stiffness up and mass down. Each joint is a pair of printed cheeks: one side carries the motor and its gear, the other a bearing and a spacer pressed by a bolt from the outside.</p>
-        <p>Every link was checked twice over, by hand and in SolidWorks, in the worst case: the arm held out horizontally at full stretch, carrying the motors, wrist, gripper and part as point masses at their real positions. PLA pulled across its print layers is the weakest direction, so 30.8 MPa is the allowable.</p>
+        <p>The arm is printed in PLA, with an I beam section through the links to keep bending stiffness up and mass down. Each joint is a pair of printed cheeks. One side carries the motor and its gear, and the other carries a bearing and a spacer pressed by a bolt from the outside.</p>
+        <p>Every link was checked twice over, by hand and in SolidWorks, in the worst case. That case is the arm held out horizontally at full stretch, carrying the motors, wrist, gripper and part as point masses at their real positions. PLA pulled across its print layers is the weakest direction, so 30.8 MPa is the allowable stress.</p>
 
         <div class="tbl-scroll">
           <table>
@@ -101,39 +101,39 @@ document.documentElement.setAttribute('data-theme',t);})();
           </table>
         </div>
 
-        <p>Link 2 agrees with the hand calculation to within about 10%. Link 1 does not, and the disagreement is the interesting part: its lowest factor of safety sits at a coupler screw hole, where fixing the hole in the simulation concentrates load that the hand calculation, which treats the link as a plain hollow section, never sees. Along the link itself the two agree. Every value stays well above 3, so strength is not what limits this design. Mass is.</p>
+        <p>Link 2 agrees with the hand calculation to within about 10 percent. Link 1 does not. Its lowest factor of safety sits at a coupler screw hole, where fixing the hole in the simulation concentrates load that the hand calculation never sees, because that calculation treats the link as a plain hollow section. Along the link itself the two results agree. Every value stays well above 3, so this design is limited by mass rather than by strength.</p>
       </div>
     </li>
 
     <li>
-      <span class="stage-tag">Stage 03 &middot; complete</span>
+      <span class="stage-tag">Stage 03 complete</span>
       <p class="stage-name">Inverse kinematics</p>
       <div class="stage-body">
-        <p>The gripper has to come straight down on every pick, which fixes the wrist against the other two pitches and removes a degree of freedom from the problem:</p>
+        <p>The gripper has to come straight down on every pick. That fixes the wrist against the other two pitches and removes a degree of freedom from the problem.</p>
         <div class="eq">
           \[ \theta_2 + \theta_3 + \theta_4 \;=\; -90^{\circ} \]
-          <p class="where">\(\theta_2,\theta_3,\theta_4\) are the shoulder, elbow and wrist-tilt angles.</p>
+          <p class="where">\(\theta_2\), \(\theta_3\) and \(\theta_4\) are the shoulder, elbow and wrist tilt angles.</p>
         </div>
-        <p>That turns a five-axis inverse kinematics problem into a two-link planar one in the vertical plane, solved in closed form, with the base yaw \(\theta_1\) following from the target's position on the floor and the wrist roll \(\theta_5\) set straight from the part's measured angle. The camera supplies \(x\), \(y\) and the part angle \(\psi\); the range sensor supplies \(z\).</p>
-        <p>The binding case is the far corner of the box at \((27, 10)\) inches on the floor. Solving there and running the result back through forward kinematics returns the same point, with the elbow sitting at its straightest limit, so that corner is exactly at the edge of the usable workspace rather than comfortably inside it.</p>
+        <p>What is left is a two link planar problem in the vertical plane, solved in closed form. The base yaw \(\theta_1\) follows from the target's position on the floor, and the wrist roll \(\theta_5\) is set straight from the part's measured angle. The camera supplies \(x\), \(y\) and the part angle \(\psi\), and the range sensor supplies \(z\).</p>
+        <p>The binding case is the far corner of the box, at 27 inches by 10 inches on the floor. Solving there and running the result back through forward kinematics returns the same point, with the elbow sitting at its straightest limit. That corner is therefore right at the edge of the usable workspace rather than comfortably inside it.</p>
       </div>
     </li>
 
     <li>
-      <span class="stage-tag">Stage 04 &middot; complete</span>
+      <span class="stage-tag">Stage 04 complete</span>
       <p class="stage-name">Constraints</p>
       <div class="stage-body">
         <p>Three constraints set the arm's proportions, and each one came out of the geometry rather than a guess.</p>
 
-        <p><strong>Shoulder height.</strong> The lowest pick is the box floor and the highest place is above the conveyor. Put the shoulder too high and the low pose becomes the hard one; too low and the high pose does. Setting it midway between the two leaves the wrist no more than 2.425 in either side of the shoulder, so neither extreme is the limiting case.</p>
+        <p><strong>Shoulder height.</strong> The lowest pick is the box floor and the highest place is above the conveyor. If the shoulder sits too high, the low pose becomes the hard one, and if it sits too low, the high pose does. Setting it midway between the two leaves the wrist no more than 2.425 in either side of the shoulder, so neither extreme is the limiting case.</p>
 
-        <p><strong>Gripper length.</strong> Lifting a part clear of the box rim needs 3.85 in of travel, but the conveyor sits higher than that, so the conveyor is what actually sets the top of the stroke. The gripper is then made just long enough to keep the wrist housing clear of the rim during a pick, and no longer, since every extra inch is leverage against the shoulder motor.</p>
+        <p><strong>Gripper length.</strong> Lifting a part clear of the box rim needs 3.85 in of travel, but the conveyor sits higher than that, so the conveyor is what actually sets the top of the stroke. The gripper is then made just long enough to keep the wrist housing clear of the rim during a pick, and no longer, because every extra inch is leverage against the shoulder motor.</p>
 
-        <p><strong>Link lengths.</strong> With the maximum reach fixed at 28.79 in, there is still a free choice in how to split it between the two links. Splitting it evenly is what minimises the <em>minimum</em> reach, which is the number that decides how close the box can sit to the base.</p>
+        <p><strong>Link lengths.</strong> With the maximum reach fixed at 28.79 in, there is still a free choice in how to split it between the two links. Splitting it evenly minimizes the minimum reach, and that number decides how close the box can sit to the base.</p>
 
         <div class="tbl-scroll">
           <table>
-            <caption>Link split, at constant maximum reach of 28.79 in</caption>
+            <caption>Link split, at a constant maximum reach of 28.79 in</caption>
             <thead>
               <tr>
                 <th>Case</th>
@@ -153,19 +153,19 @@ document.documentElement.setAttribute('data-theme',t);})();
           </table>
         </div>
 
-        <p>Both uneven splits push the minimum reach out to 11.98 in and leave 0.02 in of near clearance, which is no clearance at all. The even split costs about 10% more shoulder torque than the shortest-first option and buys 4.49 in of working room, which is the right trade: torque is solvable with a gearbox, and geometry is not.</p>
+        <p>Both uneven splits push the minimum reach out to 11.98 in and leave 0.02 in of near clearance, which in practice is none at all. The even split costs about 10 percent more shoulder torque than the shortest first option and buys 4.49 in of working room. A gearbox can supply the extra torque, so the working room is worth more than the saving.</p>
       </div>
     </li>
 
     <li>
-      <span class="stage-tag">Stage 05 &middot; complete</span>
+      <span class="stage-tag">Stage 05 complete</span>
       <p class="stage-name">Electronics and power</p>
       <div class="stage-body">
-        <p>Torque sizing came first, because it decides the motors and the motors decide the power budget. The usable figure is half of a stepper's holding torque; the other half covers acceleration and the margin against skipping steps. The wrist roll turns about a vertical axis with nothing hanging off it, so gravity asks nothing of it at all.</p>
+        <p>Torque sizing came first, because it decides the motors and the motors decide the power budget. The usable figure is half of a stepper's holding torque, and the other half covers acceleration and the margin against skipping steps. The wrist roll turns about a vertical axis with nothing hanging off it, so gravity puts no load on it.</p>
 
         <div class="tbl-scroll">
           <table>
-            <caption>Joint torque against motor capability, box at 35% fill</caption>
+            <caption>Joint torque against motor capability, box at 35 percent fill</caption>
             <thead>
               <tr>
                 <th>Joint</th>
@@ -177,31 +177,39 @@ document.documentElement.setAttribute('data-theme',t);})();
             </thead>
             <tbody>
               <tr><td>J1 base</td><td class="num">0.21</td><td>NEMA 17, 48 mm</td><td class="num">0.30</td><td>Direct, on a torque bearing</td></tr>
-              <tr class="pick"><td>J2 shoulder</td><td class="num">7.26</td><td>NEMA 23, 76 mm</td><td class="num">0.95</td><td>7.7&times; short &rarr; 15:1 planetary</td></tr>
-              <tr class="pick"><td>J3 elbow</td><td class="num">2.40</td><td>NEMA 17, 48 mm</td><td class="num">0.30</td><td>8.1&times; short &rarr; cycloidal</td></tr>
-              <tr><td>J4 wrist tilt</td><td class="num">0.15</td><td>NEMA 17, 48 mm</td><td class="num">0.21</td><td>Direct, 1.45&times; margin</td></tr>
+              <tr class="pick"><td>J2 shoulder</td><td class="num">7.26</td><td>NEMA 23, 76 mm</td><td class="num">0.95</td><td>7.7 times short, so 15:1 planetary</td></tr>
+              <tr class="pick"><td>J3 elbow</td><td class="num">2.40</td><td>NEMA 17, 48 mm</td><td class="num">0.30</td><td>8.1 times short, so cycloidal</td></tr>
+              <tr><td>J4 wrist tilt</td><td class="num">0.15</td><td>NEMA 17, 48 mm</td><td class="num">0.21</td><td>Direct, 1.45 times margin</td></tr>
               <tr><td>J5 wrist roll</td><td class="num">0</td><td>NEMA 17, 20 mm</td><td class="num">0.08</td><td>Direct</td></tr>
             </tbody>
           </table>
         </div>
 
-        <p>Two joints need reduction and three do not, which is worth knowing before anything is bought: a gearbox on a joint that does not need one is cost, backlash and mass for nothing.</p>
+        <p>Two joints need reduction and three do not. Knowing that before ordering anything matters, because a gearbox on a joint that does not need one adds cost, backlash and mass for no benefit.</p>
 
-        <p>The power chain runs from mains to a 24 V supply, feeding the stepper drivers directly and a buck converter down to 5 V for the computers. Compute is split: the Raspberry Pi runs the camera and the vision pipeline, and an Arduino Mega with a driver shield handles step and direction timing, which a general-purpose operating system cannot do reliably. Four limit switches home the arm at startup, since steppers have no idea where they are when they power on.</p>
+        <p>The power chain runs from mains to a 24 V supply, which feeds the stepper drivers directly and a buck converter down to 5 V for the computers. Compute is split across two boards. The Raspberry Pi runs the camera and the vision pipeline, and an Arduino Mega with a driver shield handles step and direction timing, which a general purpose operating system cannot do reliably. Four limit switches home the arm at startup, because a stepper has no way of knowing its position when it powers on.</p>
 
         <ol class="flow" aria-label="Power and control chain">
           <li><span class="chip power">120 V AC</span></li>
           <li><span class="chip power">24 V supply</span></li>
-          <li><span class="chip power">Buck 24 &rarr; 5 V</span></li>
+          <li><span class="chip power">Buck to 5 V</span></li>
           <li><span class="chip compute">Raspberry Pi 4B</span></li>
-          <li><span class="chip compute">Arduino Mega + drivers</span></li>
-          <li><span class="chip out">5 steppers + gripper servo</span></li>
+          <li><span class="chip compute">Arduino Mega and drivers</span></li>
+          <li><span class="chip out">Five steppers and a servo</span></li>
         </ol>
       </div>
     </li>
 
+    <li class="wip">
+      <span class="stage-tag">Stage 06 in progress</span>
+      <p class="stage-name">Control</p>
+      <div class="stage-body">
+        <p>Trajectory generation between poses, homing and limit handling, and the interlock that keeps this arm and the neighboring team's robot off the shared conveyor at the same time.</p>
+      </div>
+    </li>
+
     <li class="next">
-      <span class="stage-tag">Stage 06 &middot; next</span>
+      <span class="stage-tag">Stage 07 next</span>
       <p class="stage-name">Digital twin</p>
       <div class="stage-body">
         <p>A ROS and Gazebo model of the arm, so the vision pipeline and the motion planning can be tested against a simulated box of parts before any of it runs on printed PLA.</p>
@@ -209,15 +217,7 @@ document.documentElement.setAttribute('data-theme',t);})();
     </li>
 
     <li class="next">
-      <span class="stage-tag">Stage 07 &middot; next</span>
-      <p class="stage-name">Control</p>
-      <div class="stage-body">
-        <p>Trajectory generation between poses, homing and limit handling, and the interlock with the neighbouring team's robot on the shared conveyor.</p>
-      </div>
-    </li>
-
-    <li class="next">
-      <span class="stage-tag">Stage 08 &middot; next</span>
+      <span class="stage-tag">Stage 08 next</span>
       <p class="stage-name">Build and test</p>
       <div class="stage-body">
         <p>Print, assemble, wire and tune the physical arm, then measure cycle time and grasp success rate against the requirements.</p>
@@ -232,18 +232,18 @@ document.documentElement.setAttribute('data-theme',t);})();
   <h2>Choosing what to pick first</h2>
   <div class="rule"></div>
 
-  <p class="lede">Parts land in the box at random, and some land touching. An arm that works left to right will eventually close its gripper on a part with a neighbour in the way and either miss it or drag both. The vision pipeline exists to decide the order.</p>
+  <p class="lede">Parts land in the box at random, and some land touching. An arm that simply works left to right will eventually close its gripper on a part with a neighbor in the way, and either miss it or drag both. The vision pipeline exists to decide the order.</p>
 
   <ol class="steps">
-    <li><strong>Capture.</strong> The overhead camera takes one frame of the whole box. The parts are I-shaped by design: the bars at each end hold the middle bar, which is where the gripper grips, away from the box walls. They can still end up close to each other, and that is what the ranking is for.</li>
-    <li><strong>Detect.</strong> OpenCV locates each part by template matching, fits a rotated rectangle to it and takes its centre. Pixel coordinates are converted to millimetres measured from the box corner, which gives \(x\), \(y\) and the part's angle \(\psi\).</li>
-    <li><strong>Measure.</strong> Each part gets three numbers: \(c\), the smaller of the two finger gaps beside its middle bar, capped at 30 mm; \(d\), the distance to the nearest other part's centre; and \(n\), how many part centres lie within 75 mm. They combine into a score weighted most heavily towards finger clearance, normalised so the clearest part scores 1.00.</li>
-    <li><strong>Rank.</strong> Highest score is picked first. Nothing is discarded: a part with under 10 mm of finger clearance is counted as tight and simply ranked after the clear ones. After every pick the camera takes a new frame and the whole thing runs again, so a part that was blocked becomes pickable once its neighbour is gone.</li>
+    <li><strong>Capture.</strong> The overhead camera takes one frame of the whole box. The parts are I shaped by design, so the bars at each end hold the middle bar away from the box walls, and the middle bar is where the gripper grips. Parts can still end up close to each other, and the ranking deals with that.</li>
+    <li><strong>Detect.</strong> OpenCV locates each part by template matching, fits a rotated rectangle to it and takes its center. Pixel coordinates are converted to millimeters measured from the box corner, which gives \(x\), \(y\) and the part's angle \(\psi\).</li>
+    <li><strong>Measure.</strong> Each part gets three numbers. The first is \(c\), the smaller of the two finger gaps beside its middle bar, capped at 30 mm. The second is \(d\), the distance to the nearest other part's center. The third is \(n\), how many part centers lie within 75 mm. Those three combine into a score weighted most heavily towards finger clearance, normalized so the clearest part scores 1.00.</li>
+    <li><strong>Rank.</strong> The highest score is picked first. Nothing is ever discarded. A part with under 10 mm of finger clearance counts as tight and is simply ranked after the clear ones. After every pick the camera takes a new frame and the whole thing runs again, so a part that was blocked becomes pickable once its neighbor is gone.</li>
   </ol>
 
   <div class="tbl-scroll">
     <table>
-      <caption>A worked frame: nine parts, scored and ordered</caption>
+      <caption>A worked frame of nine parts, scored and ordered</caption>
       <thead>
         <tr>
           <th>Part</th>
@@ -255,20 +255,20 @@ document.documentElement.setAttribute('data-theme',t);})();
         </tr>
       </thead>
       <tbody>
-        <tr class="pick"><td>B</td><td class="num">30</td><td class="num">84</td><td class="num">1.00</td><td class="num">1</td><td>Clear on both sides, far from everything</td></tr>
+        <tr class="pick"><td>B</td><td class="num">30</td><td class="num">84</td><td class="num">1.00</td><td class="num">1</td><td>Clear on both sides and far from everything</td></tr>
         <tr><td>C</td><td class="num">30</td><td class="num">81</td><td class="num">0.99</td><td class="num">2</td><td></td></tr>
         <tr><td>A</td><td class="num">30</td><td class="num">74</td><td class="num">0.90</td><td class="num">3</td><td></td></tr>
         <tr><td>F</td><td class="num">29</td><td class="num">65</td><td class="num">0.78</td><td class="num">4</td><td></td></tr>
         <tr><td>H</td><td class="num">25</td><td class="num">62</td><td class="num">0.77</td><td class="num">5</td><td></td></tr>
-        <tr><td>E</td><td class="num">30</td><td class="num">40</td><td class="num">0.71</td><td class="num">6</td><td>Full clearance, but a close neighbour</td></tr>
+        <tr><td>E</td><td class="num">30</td><td class="num">40</td><td class="num">0.71</td><td class="num">6</td><td>Full clearance but a close neighbor</td></tr>
         <tr><td>I</td><td class="num">21</td><td class="num">64</td><td class="num">0.65</td><td class="num">7</td><td></td></tr>
         <tr><td>G</td><td class="num">13</td><td class="num">71</td><td class="num">0.60</td><td class="num">8</td><td></td></tr>
-        <tr><td>D</td><td class="num">5</td><td class="num">40</td><td class="num">0.23</td><td class="num">9</td><td>Tight: E's end bar sits in its finger pocket</td></tr>
+        <tr><td>D</td><td class="num">5</td><td class="num">40</td><td class="num">0.23</td><td class="num">9</td><td>Tight, because E's end bar sits in its finger pocket</td></tr>
       </tbody>
     </table>
   </div>
 
-  <p>D and E are the pair worth following. E has a full 30 mm of finger clearance and is only held back by having a neighbour 40 mm away, so it goes sixth. D has 5 mm, because the thing 40 mm away is E's end bar sitting exactly where a gripper finger needs to go, so D goes last. Once E is lifted, the next frame shows D with its pocket clear, and it moves up the order on its own. No special case for it, and nothing hard-coded about which part blocks which.</p>
+  <p>D and E are the pair worth following. E has a full 30 mm of finger clearance and is held back only by having a neighbor 40 mm away, so it goes sixth. D has 5 mm, because the thing 40 mm away is E's end bar sitting exactly where a gripper finger needs to go, so D goes last. Once E is lifted, the next frame shows D with its pocket clear and it moves up the order on its own. The code contains no special case for D and nothing hard coded about which part blocks which.</p>
 </section>
 
 <!-- ================= MODEL ================= -->
@@ -276,33 +276,33 @@ document.documentElement.setAttribute('data-theme',t);})();
   <h2>The arm</h2>
   <div class="rule"></div>
   <canvas id="viewer" aria-label="Interactive 3D model of the robotic arm"></canvas>
-  <p id="viewer-note">Loading model&hellip;</p>
+  <p id="viewer-note">Loading model.</p>
 </section>
 
-<!-- ================= ELECTRONICS ================= -->
-<section id="electronics">
+<!-- ================= PARTS ================= -->
+<section id="parts">
   <h2>Parts and budget</h2>
   <div class="rule"></div>
 
   <dl class="spec" style="border-top:none;padding-top:0">
-    <div><dt>Axes</dt><dd>5, plus a parallel-jaw gripper</dd></div>
-    <div><dt>Links</dt><dd>14.5 in each, I-beam section, printed PLA</dd></div>
-    <div><dt>Reach</dt><dd>28.79 in max, 7.51 in min</dd></div>
-    <div><dt>Vision</dt><dd>Raspberry Pi Camera Module 3, overhead</dd></div>
+    <div><dt>Axes</dt><dd>Five, plus a parallel jaw gripper</dd></div>
+    <div><dt>Links</dt><dd>14.5 in each, I beam section, printed PLA</dd></div>
+    <div><dt>Reach</dt><dd>28.79 in maximum, 7.51 in minimum</dd></div>
+    <div><dt>Vision</dt><dd>Raspberry Pi Camera Module 3, mounted overhead</dd></div>
     <div><dt>Compute</dt><dd>Raspberry Pi 4B and Arduino Mega 2560</dd></div>
-    <div><dt>Drivers</dt><dd>RAMPS 1.4 shield, TMC2209 steppers</dd></div>
+    <div><dt>Drivers</dt><dd>RAMPS 1.4 shield with TMC2209 steppers</dd></div>
     <div><dt>Supply</dt><dd>24 V, with a buck converter to 5 V</dd></div>
     <div><dt>Budget</dt><dd>$650 to $750 against a $1,000 cap</dd></div>
   </dl>
 
   <h4>Credits</h4>
-  <p>The gripper, including its concept selection, CAD, gear train and safety calculations, was designed by other members of the team. The conveyor, its frame, drive and encoder feedback, and the handoff sequence with the neighbouring team's robot, was designed by other members of the team. Both are described here only where they constrain the arm.</p>
+  <p>The gripper, including its concept selection, CAD, gear train and safety calculations, was designed by other members of the team. The conveyor, including its frame, drive and encoder feedback and the handoff sequence with the neighboring team's robot, was also designed by other members of the team. Both appear here only where they constrain the arm.</p>
 </section>
 
 </main>
 
 <footer>
-  <div class="wrap narrow"><p><a href="index.html">&larr; Back to all projects</a> &nbsp;&middot;&nbsp; &copy; 2026 Arsh Somani</p></div>
+  <div class="wrap narrow"><p><a href="index.html">&larr; Back to all projects</a> &nbsp;&nbsp; &copy; 2026 Arsh Somani</p></div>
 </footer>
 
 <script src="theme.js"></script>

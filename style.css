@@ -366,6 +366,11 @@ tr.pick td { font-weight: 700; color: var(--ink); }
   width: 14px; height: 14px; border-radius: 50%;
   background: var(--done); border: 2px solid var(--paper);
 }
+.timeline > li.wip { border-left-style: dashed; border-left-color: var(--next); }
+.timeline > li.wip::before {
+  background: linear-gradient(90deg, var(--done) 0 50%, var(--paper) 50% 100%);
+  border: 2px solid var(--done);
+}
 .timeline > li.next { border-left-style: dashed; border-left-color: var(--next); }
 .timeline > li.next::before { background: var(--paper); border: 2px solid var(--next); }
 .timeline > li.next .stage-name { color: var(--muted); }

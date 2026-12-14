@@ -23,7 +23,7 @@ layout never breaks.
 | `images/headshot.jpg` | Header, index |
 | `images/arm-render.jpg` | Capstone card, index |
 | `images/f1-results.png` | F1 card, index |
-| `images/led-visualiser.jpg` | Audio visualiser card, index |
+| `images/led-visualizer.jpg` | Audio visualizer card, index |
 | `images/ekf-trajectory.png` | Kalman filter card, index |
 
 ## Adding the 3D model

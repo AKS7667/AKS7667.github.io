@@ -29,8 +29,8 @@ document.documentElement.setAttribute('data-theme',t);})();
         <ul class="links">
           <li><a href="mailto:asomani@crimson.ua.edu">Email</a></li>
           <li><a href="https://github.com/AKS7667">GitHub</a></li>
-          <!-- LINKEDIN: paste your profile URL into the href below, then delete this
-               comment and the two arrow markers around the list item.
+          <!-- LINKEDIN. Paste your profile URL into the href below, then delete this
+               comment line and the closing arrow marker two lines down.
           <li><a href="PASTE_YOUR_LINKEDIN_URL_HERE">LinkedIn</a></li>
           -->
         </ul>
@@ -42,6 +42,7 @@ document.documentElement.setAttribute('data-theme',t);})();
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        <a href="#awards">Awards</a>
         <a href="#contact">Contact</a>
       </nav>
       <button id="theme" type="button">Dark</button>
@@ -55,7 +56,7 @@ document.documentElement.setAttribute('data-theme',t);})();
 <section id="about">
   <h2>About</h2>
   <div class="rule"></div>
-  <p class="lede">I build systems that sense, estimate and move: PCB layout and sensor fusion at one end, SolidWorks design and motor sizing at the other. My co-op in controls and automation covered DeltaV, Honeywell and Yokogawa systems for industrial clients, and I now work in research computing at the University of Alabama Libraries.</p>
+  <p class="lede">I build systems that sense, estimate and move. That work runs from PCB layout and sensor fusion at one end to SolidWorks design and motor sizing at the other. My co-op in controls and automation covered DeltaV, Honeywell and Yokogawa systems for industrial clients, and I now work in research computing at the University of Alabama Libraries.</p>
 </section>
 
 <section id="projects">
@@ -66,14 +67,14 @@ document.documentElement.setAttribute('data-theme',t);})();
   <article class="card">
     <p class="card-head">
       <span class="id">P-01</span>
-      <span>Oct 2026 &ndash; present</span>
+      <span>Oct 2026 to present</span>
       <span>Mechatronics</span>
     </p>
     <h3>Sensor and Power Board for a Four-Wheeled Inverted Pendulum</h3>
 
-    <p>I reverse engineered the cart's original electronics and redesigned the board around three accelerometers, a hall-effect sensor and battery power, all routed to an Arduino Nano. The ADXL345 exposes only two I&sup2;C addresses, so a third sensor cannot share the bus; an I&sup2;C multiplexer gives each accelerometer its own segment and keeps the three-sensor layout possible.</p>
+    <p>I reverse engineered the cart's original electronics and redesigned the board around three accelerometers, a hall-effect sensor and battery power, all routed to an Arduino Nano. The ADXL345 exposes only two I&sup2;C addresses, so a third sensor cannot share the bus. An I&sup2;C multiplexer gives each accelerometer its own segment, which is what makes the three-sensor layout possible.</p>
 
-    <p>Spacing the accelerometers at different distances from the pivot is what makes the board worth building. Differencing a pair cancels whatever the cart body is doing and leaves the rotation on its own, which recovers angular rate and angular acceleration without a gyroscope.</p>
+    <p>The three accelerometers sit at different distances from the pivot. Differencing a pair cancels whatever the cart body is doing and leaves the rotation on its own, so the board recovers angular rate and angular acceleration without a gyroscope.</p>
 
     <ol class="flow" aria-label="Signal chain">
       <li><span class="chip sensor">3 &times; ADXL345</span></li>
@@ -88,49 +89,49 @@ document.documentElement.setAttribute('data-theme',t);})();
     </ul>
 
     <details>
-      <summary>The sensor maths</summary>
+      <summary>The sensor math</summary>
       <div class="details-body">
 
         <h4>1. Tilt from gravity</h4>
-        <p>At rest the only acceleration an ADXL345 sees is gravity, so the body's lean follows from two of its axes:</p>
+        <p>At rest the only acceleration an ADXL345 sees is gravity. The body's lean then follows from two of its axes.</p>
         <div class="eq">
           \[ \theta \;=\; \operatorname{atan2}\!\left(a_x,\; a_z\right) \]
-          <p class="where">\(a_x,\,a_z\) are the measured accelerations along the body's forward and vertical axes.</p>
+          <p class="where">\(a_x\) and \(a_z\) are the measured accelerations along the body's forward and vertical axes.</p>
         </div>
-        <p>This estimate does not drift, but it is noisy, and it is wrong the moment the cart accelerates, because the accelerometer cannot separate a lean from a push.</p>
+        <p>This estimate does not drift, but it is noisy, and it goes wrong the moment the cart accelerates, because an accelerometer cannot separate a lean from a push.</p>
 
         <h4>2. Why three sensors, at different radii</h4>
-        <p>Take two accelerometers at distances \(r_1\) and \(r_2\) from the pivot. Each measures the same cart motion and the same gravity, plus its own share of the rotation:</p>
+        <p>Take two accelerometers at distances \(r_1\) and \(r_2\) from the pivot. Each one measures the same cart motion and the same gravity, plus its own share of the rotation.</p>
         <div class="eq">
           \[ a_{t,i} \;=\; a_{\text{common}} \;+\; r_i\,\ddot{\theta} \]
         </div>
-        <p>Subtracting the two removes the common term entirely:</p>
+        <p>Subtracting the two removes the common term entirely.</p>
         <div class="eq">
           \[ \ddot{\theta} \;=\; \frac{a_{t,2} - a_{t,1}}{r_2 - r_1} \]
-          <p class="where">\(a_{t,i}\) is the tangential component at sensor \(i\); \(\ddot{\theta}\) is angular acceleration.</p>
+          <p class="where">\(a_{t,i}\) is the tangential component at sensor \(i\), and \(\ddot{\theta}\) is angular acceleration.</p>
         </div>
-        <p>The radial components give the angular rate the same way, since centripetal acceleration grows with radius:</p>
+        <p>The radial components give the angular rate the same way, since centripetal acceleration grows with radius.</p>
         <div class="eq">
           \[ \dot{\theta}^{\,2} \;=\; \frac{a_{r,2} - a_{r,1}}{r_2 - r_1} \]
         </div>
-        <p>So an array of cheap accelerometers does the job of a gyroscope. The third sensor adds a second independent pair and averages down the noise: for \(n\) sensors with independent noise of standard deviation \(\sigma\),</p>
+        <p>An array of cheap accelerometers therefore does the job of a gyroscope. The third sensor adds a second independent pair and averages the noise down. For \(n\) sensors with independent noise of standard deviation \(\sigma\), the averaged estimate improves as the square root of the count.</p>
         <div class="eq">
           \[ \sigma_{\bar{\theta}} \;=\; \frac{\sigma}{\sqrt{n}} \]
         </div>
 
         <h4>3. Wheel speed from the hall-effect sensor</h4>
-        <p>With \(N_p\) pulses per wheel revolution and a wheel of radius \(R\), the interval \(\Delta t\) between pulses gives the cart's ground speed:</p>
+        <p>With \(N_p\) pulses per wheel revolution and a wheel of radius \(R\), the interval \(\Delta t\) between pulses gives the cart's ground speed.</p>
         <div class="eq">
           \[ v \;=\; \frac{2\pi R}{N_p\,\Delta t} \]
         </div>
-        <p>This is an independent measurement of the cart, and it is what separates a real lean from a slope: on an incline the accelerometer reads a tilt that the wheels do not agree with.</p>
+        <p>This is a measurement of the cart that does not depend on the accelerometers, and it is what separates a real lean from a slope. On an incline the accelerometers read a tilt that the wheels do not agree with.</p>
 
-        <h4>4. Planned: fusing the two</h4>
-        <p>The gravity estimate is noisy but does not drift. The integrated \(\ddot{\theta}\) is smooth but drifts. A Kalman filter over the state</p>
+        <h4>4. Planned work, fusing the two</h4>
+        <p>The gravity estimate is noisy but does not drift. The integrated \(\ddot{\theta}\) is smooth but drifts. A Kalman filter over the state below predicts with the differenced angular acceleration and corrects with the gravity angle, weighting each by its measured covariance.</p>
         <div class="eq">
           \[ \mathbf{x} \;=\; \begin{bmatrix} \theta \\[2pt] \dot{\theta} \end{bmatrix} \]
         </div>
-        <p>predicts with the differenced angular acceleration and corrects with the gravity angle, weighting each by its measured covariance. This part is designed but not yet implemented.</p>
+        <p>This part is designed but not yet implemented.</p>
 
       </div>
     </details>
@@ -140,16 +141,17 @@ document.documentElement.setAttribute('data-theme',t);})();
   <article class="card is-link">
     <p class="card-head">
       <span class="id">P-02</span>
-      <span>Aug 2026 &ndash; present</span>
-      <span>Senior capstone &middot; Chief Engineer</span>
+      <span>Aug 2026 to present</span>
+      <span>Senior capstone</span>
+      <span>Chief Engineer</span>
     </p>
     <h3><a class="stretch" href="capstone.html">Robotic Arm for Unloading Packages</a></h3>
 
     <img class="shot-wide" src="images/arm-render.jpg" alt="SolidWorks render of the five-axis robotic arm" onerror="this.remove()">
 
-    <p>A five-axis arm that empties a box of randomly placed parts onto a conveyor, built for a bottleneck identified on a Mercedes-Benz line where operators transfer parts by hand. I lead the design, controls and computer vision as chief engineer.</p>
+    <p>A five-axis arm that empties a box of randomly placed parts onto a conveyor. It was built for a bottleneck on a Mercedes-Benz line where operators transfer parts by hand. I lead the design, controls and computer vision as chief engineer.</p>
 
-    <p>An overhead camera finds every part in one frame, scores each one by how much room the gripper actually has beside it, and picks in that order. Parts that are boxed in are not skipped: they are ranked last, and the scene is re-read after every pick, so a tight part frees up once its neighbour is gone.</p>
+    <p>An overhead camera finds every part in one frame, scores each one by how much room the gripper actually has beside it, and picks in that order. Parts that are boxed in are never skipped. They are ranked last, and the scene is read again after every pick, so a tight part frees up once its neighbor is gone.</p>
 
     <ol class="flow" aria-label="Control flow">
       <li><span class="chip sensor">Capture</span></li>
@@ -163,9 +165,9 @@ document.documentElement.setAttribute('data-theme',t);})();
     </ul>
 
     <dl class="spec">
-      <div><dt>Axes</dt><dd>5, plus a parallel-jaw gripper</dd></div>
+      <div><dt>Axes</dt><dd>Five, plus a parallel jaw gripper</dd></div>
       <div><dt>Reach</dt><dd>28.79 in maximum, 7.51 in minimum</dd></div>
-      <div><dt>Lowest factor of safety</dt><dd>9.1, Link 1 at a coupler screw hole</dd></div>
+      <div><dt>Lowest factor of safety</dt><dd>9.1 on Link 1, at a coupler screw hole</dd></div>
     </dl>
 
     <p><span class="more">Read the full project &rarr;</span></p>
@@ -175,14 +177,14 @@ document.documentElement.setAttribute('data-theme',t);})();
   <article class="card">
     <p class="card-head">
       <span class="id">P-03</span>
-      <span>Jun 2025 &ndash; Sep 2026</span>
+      <span>Jun 2025 to Sep 2026</span>
       <span>Python, XGBoost</span>
     </p>
     <h3>Formula 1 Race Outcome Predictor</h3>
 
     <img class="shot-wide" src="images/f1-results.png" alt="Model results for the F1 predictor" onerror="this.remove()">
 
-    <p>An end-to-end pipeline on FastF1 that predicts finishing order. The hard part is not the model, it is keeping the future out of the training data: every feature is built from information available before lights out, and folds are split by race rather than by row, so no part of a race can leak into the fold that scores it.</p>
+    <p>A complete pipeline built on FastF1 that predicts finishing order. Most of the work went into keeping the future out of the training data. Every feature is built only from information available before lights out, and the folds are split by race rather than by row, so no part of a race can leak into the fold that scores it.</p>
 
     <ol class="flow" aria-label="Pipeline">
       <li><span class="chip data">FastF1</span></li>
@@ -212,11 +214,11 @@ document.documentElement.setAttribute('data-theme',t);})();
       <span>2026</span>
       <span>Raspberry Pi, Python</span>
     </p>
-    <h3>Music to Light: an FFT Audio Visualiser</h3>
+    <h3>Music to Light, an FFT Audio Visualizer</h3>
 
-    <img class="shot-wide" src="images/led-visualiser.jpg" alt="The LED visualiser running" onerror="this.remove()">
+    <img class="shot-wide" src="images/led-visualizer.jpg" alt="The LED visualizer running" onerror="this.remove()">
 
-    <p>A Raspberry Pi splits a song into frequency bands and drives a set of lights from them. Described that way it sounds like twenty lines of code. It is not: the sample window that resolves a bass note is long enough to put the lights visibly behind the beat, linear FFT bins sit almost entirely in the treble where the ear cares least, and a fixed brightness threshold that suits one track leaves the next one dark. Each of those is a real constraint pulling against the others.</p>
+    <p>A Raspberry Pi splits a song into frequency bands and drives a set of lights from them. That description makes it sound like twenty lines of code, and it took considerably more than that. A sample window long enough to resolve a bass note also puts the lights visibly behind the beat. Linear FFT bins sit almost entirely in the treble, where the ear cares least. A brightness threshold that suits one track leaves the next one dark. Every one of those constraints pulls against the others.</p>
 
     <ol class="flow" aria-label="Signal chain">
       <li><span class="chip data">Audio frame</span></li>
@@ -236,62 +238,62 @@ document.documentElement.setAttribute('data-theme',t);})();
       <div class="details-body">
 
         <h4>1. The transform</h4>
-        <p>Each frame of \(N\) samples is windowed and transformed:</p>
+        <p>Each frame of \(N\) samples is windowed and transformed.</p>
         <div class="eq">
           \[ X[k] \;=\; \sum_{n=0}^{N-1} w[n]\,x[n]\,e^{-j 2\pi k n / N} \]
           <p class="where">\(x[n]\) is the audio sample, \(w[n]\) the window, and \(|X[k]|\) the magnitude in bin \(k\).</p>
         </div>
-        <p>Bin \(k\) sits at a fixed frequency set by the sample rate \(f_s\):</p>
+        <p>Bin \(k\) sits at a fixed frequency set by the sample rate \(f_s\).</p>
         <div class="eq">
           \[ f_k \;=\; \frac{k\,f_s}{N} \]
         </div>
 
         <h4>2. The trade-off that sets everything else</h4>
-        <p>Two quantities come straight out of \(N\), and they pull in opposite directions:</p>
+        <p>Two quantities come straight out of \(N\), and they pull in opposite directions.</p>
         <div class="eq">
           \[ \Delta f \;=\; \frac{f_s}{N} \qquad\text{and}\qquad T \;=\; \frac{N}{f_s} \]
-          <p class="where">\(\Delta f\) is the spacing between bins, \(T\) the length of one frame in time.</p>
+          <p class="where">\(\Delta f\) is the spacing between bins, and \(T\) is the length of one frame in time.</p>
         </div>
-        <p>At a 44.1 kHz sample rate, a 1024-sample frame gives 43 Hz bins every 23 ms, and a 4096-sample frame gives 10.8 Hz bins every 93 ms. The long frame resolves bass properly, and 93 ms of lag is plainly visible as lights trailing the beat. Bass is where this bites hardest: two adjacent notes down at the bottom of a bass guitar are about 3 Hz apart, which no frame short enough to look live can separate.</p>
+        <p>At a 44.1 kHz sample rate, a 1024 sample frame gives 43 Hz bins every 23 ms, and a 4096 sample frame gives 10.8 Hz bins every 93 ms. The long frame resolves bass properly, and 93 ms of lag is plainly visible as lights trailing the beat. Bass is where this bites hardest. Two adjacent notes at the bottom of a bass guitar are about 3 Hz apart, and no frame short enough to look live can separate them.</p>
 
         <h4>3. Leakage, and why the window is there</h4>
-        <p>The transform assumes the frame repeats forever. A note that does not fit a whole number of cycles into the frame has a step at the join, and that discontinuity smears its energy across every bin. A Hann window tapers the frame to zero at both ends so the join is smooth:</p>
+        <p>The transform assumes the frame repeats forever. A note that does not fit a whole number of cycles into the frame leaves a step at the join, and that discontinuity smears its energy across every bin. A Hann window tapers the frame to zero at both ends so the join is smooth.</p>
         <div class="eq">
           \[ w[n] \;=\; \tfrac{1}{2}\left[\,1 - \cos\!\left(\frac{2\pi n}{N-1}\right)\right] \]
         </div>
-        <p>The cost is a slightly wider peak in exchange for far less smearing, which is the right trade when the output is eight lights rather than a measurement.</p>
+        <p>The peak comes out slightly wider in exchange for far less smearing. Since the output here is eight lights rather than a measurement, that exchange is worth making.</p>
 
         <h4>4. Linear bins against logarithmic hearing</h4>
-        <p>Pitch is perceived logarithmically: every octave doubles in frequency. FFT bins are spaced evenly, so they pile up where the ear discriminates least. The octave from 20 to 40 Hz covers less than one 43 Hz bin, while the octave from 10 to 20 kHz covers more than two hundred. Splitting the spectrum into equal groups of bins therefore gives several lights that never move and one that does everything.</p>
+        <p>Pitch is perceived logarithmically, so every octave doubles in frequency. FFT bins are spaced evenly, which piles them up where the ear discriminates least. The octave from 20 to 40 Hz covers less than one 43 Hz bin, while the octave from 10 to 20 kHz covers more than two hundred. Splitting the spectrum into equal groups of bins therefore leaves several lights that never move and one that does all the work.</p>
 
         <h4>5. Percentile bands, and the dynamic range problem</h4>
-        <p>Magnitudes vary by orders of magnitude between a quiet intro and a chorus, and again between one track and the next. Any fixed threshold is wrong somewhere. Setting each band's edges from percentiles of the running distribution instead makes the mapping self-calibrating: the bands follow whatever the song is actually doing, which is automatic gain control without a constant to tune per track.</p>
+        <p>Magnitudes vary by orders of magnitude between a quiet intro and a chorus, and again between one track and the next. Any fixed threshold is wrong somewhere. Setting each band's edges from percentiles of the running distribution makes the mapping calibrate itself instead. The bands follow whatever the song is actually doing, which amounts to automatic gain control with no constant to tune per track.</p>
 
         <h4>6. Smoothing, so the output reads as music</h4>
-        <p>Raw per-frame magnitude jitters hard, and lights driven straight from it look like noise. An exponential moving average with a fast attack and a slow decay gives the eye something to follow:</p>
+        <p>Raw per-frame magnitude jitters hard, and lights driven straight from it look like noise. An exponential moving average with a fast attack and a slow decay gives the eye something to follow.</p>
         <div class="eq">
           \[ y_t \;=\; \alpha\,x_t \;+\; (1-\alpha)\,y_{t-1} \]
-          <p class="where">\(\alpha\) near 1 responds instantly; \(\alpha\) near 0 holds its value. Using a larger \(\alpha\) when the signal rises than when it falls makes peaks snap and tails linger.</p>
+          <p class="where">A value of \(\alpha\) near 1 responds instantly, and a value near 0 holds. Using a larger \(\alpha\) when the signal rises than when it falls makes peaks snap and tails linger.</p>
         </div>
 
       </div>
     </details>
 
-    <p class="note">Source for this project is not public yet.</p>
+    <p class="note">The source for this project is not public yet.</p>
   </article>
 
   <!-- ============ P-05 ============ -->
   <article class="card">
     <p class="card-head">
       <span class="id">P-05</span>
-      <span>May 2026 &ndash; present</span>
+      <span>May 2026 to present</span>
       <span>Python, NumPy</span>
     </p>
     <h3>IMU and GPS Extended Kalman Filter</h3>
 
     <img class="shot-wide" src="images/ekf-trajectory.png" alt="Estimated trajectory against ground truth" onerror="this.remove()">
 
-    <p>An extended Kalman filter written from scratch in NumPy, no filtering library. It fuses a fast, drifting IMU with slow, noisy but absolute GPS fixes to estimate pose: the IMU carries the estimate between fixes, and each fix pulls the accumulated drift back. The work is in the covariances, which decide how much the filter trusts each source.</p>
+    <p>An extended Kalman filter written from scratch in NumPy, with no filtering library. It fuses a fast but drifting IMU with slow, noisy, absolute GPS fixes to estimate pose. The IMU carries the estimate between fixes, and each fix pulls the accumulated drift back. Most of the work sits in the covariances, which decide how much the filter trusts each source.</p>
 
     <ol class="flow" aria-label="Filter loop">
       <li><span class="chip sensor">IMU</span></li>
@@ -318,6 +320,16 @@ document.documentElement.setAttribute('data-theme',t);})();
     <div><dt>Controls and estimation</dt><dd>DeltaV, Honeywell, Yokogawa, MOD5 DCS, PLC ladder logic, HMI design, Kalman and extended Kalman filters, Bayesian filters</dd></div>
     <div><dt>Robotics and hardware</dt><dd>ROS, Gazebo, computer vision, reinforcement learning (Isaac Gym), PCB design, Raspberry Pi, Arduino, soldering, CNC machining</dd></div>
     <div><dt>Design and analysis</dt><dd>SolidWorks (assemblies, drawings, FEA, CFD), AutoCAD, Excel, Power BI</dd></div>
+  </dl>
+</section>
+
+<section id="awards">
+  <h2>Awards</h2>
+  <div class="rule"></div>
+  <dl class="skills">
+    <div><dt>Tutwiler Excellence Scholarship</dt><dd>University of Alabama</dd></div>
+    <div><dt>President's List</dt><dd>Fall 2022, Spring 2023, Fall 2023 and Fall 2025</dd></div>
+    <div><dt>Dean's List</dt><dd>Spring 2024</dd></div>
   </dl>
 </section>
 

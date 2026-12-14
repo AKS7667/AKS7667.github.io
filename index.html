@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsh Somani | Controls, Robotics and Mechanical Design</title>
+<meta name="description" content="Portfolio of Arsh Somani, mechanical engineering student at the University of Alabama working on controls, robotics, and embedded systems.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Arsh Somani</h1>
+    <p class="role">Mechanical Engineering, Robotics and Mathematics Minors</p>
+    <p class="meta">University of Alabama | B.S. Class of 2027 | GPA 3.92</p>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="about">
+  <h2>About</h2>
+  <p>I design and build sensing, control, and robotic systems, from PCB layout and SolidWorks CAD to Kalman filters and LQR control. My co-op work in controls and automation covered DeltaV, Honeywell, and Yokogawa systems for industrial clients, and I now work in research computing at the University of Alabama Libraries.</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <ul class="legend" aria-label="Color key">
+    <li class="chip sensor">Sensor</li>
+    <li class="chip power">Power</li>
+    <li class="chip compute">Compute</li>
+    <li class="chip algo">Algorithm</li>
+    <li class="chip data">Data</li>
+    <li class="chip out">Output</li>
+  </ul>
+
+  <article class="project">
+    <p class="tag"><span>P-01</span><span>Oct 2026 to present</span><span>Mechatronics</span></p>
+    <h3>4-Wheeled Inverted Pendulum PCB and Control</h3>
+    <p>I reverse engineered the cart's electronics and redesigned its PCB for sensing, power, and control. Kalman filter sensor fusion estimates the cart's state on flat and sloped surfaces, and an LQR controller is being developed and tested in MuJoCo.</p>
+    <ol class="flow" aria-label="Signal chain">
+      <li><span class="chip sensor">3 × ADXL345</span></li>
+      <li><span class="chip compute">I2C multiplexer</span></li>
+      <li><span class="chip compute">Arduino Nano</span></li>
+      <li><span class="chip algo">Kalman filter</span></li>
+      <li><span class="chip algo">LQR</span></li>
+      <li><span class="chip out">Wheel drive</span></li>
+    </ol>
+    <dl class="spec">
+      <div><dt>Sensors</dt><dd>3 ADXL345 accelerometers, 1 hall-effect sensor</dd></div>
+      <div><dt>Power</dt><dd>Battery</dd></div>
+      <div><dt>Software</dt><dd>Kalman filter, LQR, MuJoCo</dd></div>
+    </dl>
+  </article>
+
+  <article class="project">
+    <p class="tag"><span>P-02</span><span>Aug 2026 to present</span><span>Senior Capstone, Chief Engineer</span></p>
+    <h3>Pick-and-Place Robotic Arm, CAD and Design</h3>
+    <p>A conveyor pick-and-place arm designed in SolidWorks from its constraints: box size, reach, conveyor distance, and height limits. Motors and gear reductions were sized from inverse kinematics and torque analysis, and the design choices were defended in design reviews. A ROS and Gazebo digital twin tests control and vision-based path planning before hardware is built.</p>
+    <ol class="flow" aria-label="Control flow">
+      <li><span class="chip sensor">Capture</span></li>
+      <li><span class="chip algo">Detect</span></li>
+      <li><span class="chip algo">Measure</span></li>
+      <li><span class="chip data">Rank</span></li>
+    </ol>
+    <ol class="flow" aria-label="Power chain">
+      <li><span class="chip power">Power supply</span></li>
+      <li><span class="chip power">Buck converters</span></li>
+      <li><span class="chip out">Motors and drivers</span></li>
+      <li><span class="chip compute">Onboard computer</span></li>
+    </ol>
+    <dl class="spec">
+      <div><dt>CAD</dt><dd>SolidWorks parts, assemblies, drawings</dd></div>
+      <div><dt>Sizing</dt><dd>Inverse kinematics, torque analysis</dd></div>
+      <div><dt>Simulation</dt><dd>ROS, Gazebo</dd></div>
+    </dl>
+  </article>
+
+  <article class="project">
+    <p class="tag"><span>P-03</span><span>Jun 2025 to Sep 2026</span><span>Python, XGBoost</span></p>
+    <h3>Formula 1 Race Outcome Predictor</h3>
+    <p>An end-to-end pipeline built on FastF1 with leakage-safe feature engineering and race-grouped K&#8209;fold cross-validation. A 5-fold XGBoost ensemble reaches a Spearman ρ of 0.65 and a 58% podium hit rate on the held-out 2025 season.</p>
+    <ol class="flow" aria-label="Pipeline">
+      <li><span class="chip data">FastF1 data</span></li>
+      <li><span class="chip algo">Feature engineering</span></li>
+      <li><span class="chip algo">Race-grouped CV</span></li>
+      <li><span class="chip algo">XGBoost ensemble</span></li>
+      <li><span class="chip out">Predicted order</span></li>
+    </ol>
+    <dl class="spec">
+      <div><dt>Rank correlation</dt><dd>Spearman ρ = 0.65</dd></div>
+      <div><dt>Podium hit rate</dt><dd>58%</dd></div>
+      <div><dt>Test set</dt><dd>2025 season, held out</dd></div>
+    </dl>
+  </article>
+
+  <article class="project">
+    <p class="tag"><span>P-04</span><span>2026</span><span>Raspberry Pi, Python</span></p>
+    <h3>Music to LED Visualizer</h3>
+    <p>A Raspberry Pi audio visualizer. An FFT splits each song into percentile-based frequency bands, and each band drives a group of lights through the GPIO pins.</p>
+    <ol class="flow" aria-label="Signal chain">
+      <li><span class="chip data">Song</span></li>
+      <li><span class="chip algo">FFT</span></li>
+      <li><span class="chip algo">Percentile bands</span></li>
+      <li><span class="chip compute">GPIO</span></li>
+      <li><span class="chip out">LEDs</span></li>
+    </ol>
+  </article>
+
+  <article class="project">
+    <p class="tag"><span>P-05</span><span>2026</span><span>Raspberry Pi 400, Linux</span></p>
+    <h3>Raspberry Pi Web Server</h3>
+    <p>A Raspberry Pi 400 workshop on Linux, including hosting a portfolio site on a localhost-only web server. I developed it for students and researchers at the University of Alabama Libraries.</p>
+    <ol class="flow" aria-label="Stack">
+      <li><span class="chip compute">Raspberry Pi 400</span></li>
+      <li><span class="chip compute">Linux</span></li>
+      <li><span class="chip compute">Web server</span></li>
+      <li><span class="chip data">Portfolio site</span></li>
+    </ol>
+  </article>
+
+  <article class="project">
+    <p class="tag"><span>P-06</span><span>May 2026 to present</span><span>Python, NumPy</span></p>
+    <h3>IMU and GPS Extended Kalman Filter</h3>
+    <p>An extended Kalman filter written from scratch in NumPy. It fuses IMU and GPS measurements for pose estimation, with tuned noise covariances.</p>
+    <ol class="flow" aria-label="Filter loop">
+      <li><span class="chip sensor">IMU</span></li>
+      <li><span class="chip algo">Predict</span></li>
+      <li><span class="chip sensor">GPS</span></li>
+      <li><span class="chip algo">Update</span></li>
+      <li><span class="chip data">Pose estimate</span></li>
+    </ol>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Programming</dt><dd>Python (pandas, NumPy, scikit-learn, TensorFlow, CuPy), C++, MATLAB and Simulink, VBA, LaTeX, Git, Linux</dd></div>
+    <div><dt>Controls</dt><dd>DeltaV, Honeywell, Yokogawa, PLC ladder logic, HMI design, Kalman and extended Kalman filters, Bayesian filters, LQR</dd></div>
+    <div><dt>Robotics</dt><dd>ROS, Gazebo, computer vision, reinforcement learning (Isaac Gym), PCB design, Raspberry Pi, Arduino, soldering, CNC machining</dd></div>
+    <div><dt>CAD and tools</dt><dd>SolidWorks (assemblies, drawings, FEA, CFD), AutoCAD, Microsoft Excel, Power BI</dd></div>
+  </dl>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p><a href="mailto:asomani@crimson.ua.edu">asomani@crimson.ua.edu</a></p>
+  <p><a href="https://github.com/AKS7667">github.com/AKS7667</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Arsh Somani</p></div>
+</footer>
+
+</body>
+</html>
